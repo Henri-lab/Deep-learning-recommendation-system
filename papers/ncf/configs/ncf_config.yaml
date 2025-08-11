@@ -1,0 +1,46 @@
+# NCF模型配置文件
+
+# 数据设置
+data:
+  dataset: "ml-1m" # MovieLens-1M数据集
+  data_path: "./data/raw/"
+  processed_path: "./data/processed/"
+  test_ratio: 0.2
+  negative_sampling: 4 # 负采样比例
+
+# 模型参数
+model:
+  name: "ncf"
+  embedding_dim: 64 # 嵌入维度
+  hidden_dims: [128, 64, 32] # MLP隐藏层维度
+  dropout: 0.2
+  activation: "relu"
+
+# 训练参数
+training:
+  batch_size: 256
+  learning_rate: 0.001
+  epochs: 100
+  optimizer: "adam"
+  weight_decay: 0.00001
+  early_stopping: 10 # 早停轮数
+
+# 评估参数
+evaluation:
+  metrics: ["hr", "ndcg", "auc"]
+  topk: [5, 10, 20]
+  test_batch_size: 512
+
+# 系统设置
+system:
+  device: "cpu" # 使用CPU训练，适合学习
+  num_workers: 2
+  seed: 42
+  log_interval: 100 # 每100个batch打印一次日志
+
+# 保存设置
+save:
+  model_path: "./results/models/"
+  log_path: "./results/logs/"
+  figure_path: "./results/figures/"
+  save_best_only: true

@@ -1,0 +1,42 @@
+data:
+  data_path: ./data/raw/
+  dataset: ml-1m
+  negative_sampling: 4
+  processed_path: ./data/processed/
+  test_ratio: 0.2
+evaluation:
+  metrics:
+  - hr
+  - ndcg
+  - auc
+  test_batch_size: 512
+  topk:
+  - 5
+  - 10
+  - 20
+model:
+  activation: relu
+  dropout: 0.2
+  embedding_dim: 64
+  hidden_dims:
+  - 128
+  - 64
+  - 32
+  name: ncf
+save:
+  figure_path: ./results/figures/
+  log_path: ./results/logs/
+  model_path: ./results/models/
+  save_best_only: true
+system:
+  device: cpu
+  log_interval: 50
+  num_workers: 2
+  seed: 42
+training:
+  batch_size: 512
+  early_stopping: 10
+  epochs: 3
+  learning_rate: 0.001
+  optimizer: adam
+  weight_decay: 1e-5
